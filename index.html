@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Buddy - Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="bg-light">
+
+    <div class="container d-flex justify-content-center align-items-center vh-100">
+        <div class="card shadow p-4" style="width: 420px;">
+            
+            <h3 class="text-center mb-3">Employee Buddy</h3>
+
+            <div class="btn-group w-100 mb-3" role="group" aria-label="Auth toggle">
+                <button id="toggleLogin" type="button" class="btn btn-primary">Login</button>
+                <button id="toggleSignup" type="button" class="btn btn-outline-primary">Sign Up</button>
+            </div>
+
+            <form id="loginForm" action="login.php" method="POST">
+
+                <!-- Email -->
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input 
+                        type="email" 
+                        name="email" 
+                        class="form-control" 
+                        placeholder="Enter your email"
+                        required>
+                </div>
+
+                <!-- Password -->
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input 
+                        type="password" 
+                        name="password" 
+                        class="form-control" 
+                        placeholder="Enter your password"
+                        required>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary">
+                        Login
+                    </button>
+                </div>
+
+            </form>
+
+            <form id="signupForm" class="d-none" action="signup.php" method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Full Name</label>
+                    <input
+                        type="text"
+                        name="name"
+                        class="form-control"
+                        placeholder="Enter your name"
+                        required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input
+                        type="email"
+                        name="email"
+                        class="form-control"
+                        placeholder="Enter your email"
+                        required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input
+                        type="password"
+                        name="password"
+                        class="form-control"
+                        placeholder="Create a password"
+                        required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Role</label>
+                    <select name="role" class="form-select" required>
+                        <option value="">Choose Role</option>
+                        <option value="manager">Manager</option>
+                        <option value="employee">Employee</option>
+                    </select>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-success">
+                        Sign Up
+                    </button>
+                </div>
+            </form>
+
+            <p class="text-center text-muted mt-3 small">
+                Secure Access • Role Based System
+            </p>
+
+        </div>
+    </div>
+
+    <script>
+        const loginBtn = document.getElementById('toggleLogin');
+        const signupBtn = document.getElementById('toggleSignup');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+
+        function setActive(isLogin) {
+            if (isLogin) {
+                loginForm.classList.remove('d-none');
+                signupForm.classList.add('d-none');
+                loginBtn.classList.add('btn-primary');
+                loginBtn.classList.remove('btn-outline-primary');
+                signupBtn.classList.add('btn-outline-primary');
+                signupBtn.classList.remove('btn-primary');
+            } else {
+                loginForm.classList.add('d-none');
+                signupForm.classList.remove('d-none');
+                signupBtn.classList.add('btn-primary');
+                signupBtn.classList.remove('btn-outline-primary');
+                loginBtn.classList.add('btn-outline-primary');
+                loginBtn.classList.remove('btn-primary');
+            }
+        }
+
+        loginBtn.addEventListener('click', () => setActive(true));
+        signupBtn.addEventListener('click', () => setActive(false));
+    </script>
+
+</body>
+</html>
